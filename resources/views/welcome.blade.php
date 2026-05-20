@@ -637,10 +637,10 @@
             }, { threshold: 0.15 }).observe(el);
         });
 
-        const labels = @json($chartLabels ?? ['06:00','09:00','12:00','15:00','18:00','21:00','00:00']);
-        const tempData = @json($temperatureData ?? [28,30,32,33,31,29,27]);
-        const humData = @json($humidityData ?? [55,58,62,68,65,60,57]);
-        const soilData = @json($soilData ?? [38,40,42,41,39,37,36]);
+        const labels = @json($chartLabels);
+        const tempData = @json($temperatureData);
+        const humData = @json($humidityData);
+        const soilData = @json($soilData);
 
         new Chart(document.getElementById('heroChart'), {
             type: 'line',

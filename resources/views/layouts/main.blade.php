@@ -297,18 +297,6 @@
                     </div>
                 </div>
 
-                <ul class="nav d-none d-md-flex gap-1 mx-auto">
-                    <li class="nav-item">
-                        <a class="nav-link text-success fw-semibold {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-success fw-semibold {{ request()->routeIs('crop-recommendations.*') ? 'active' : '' }}" href="{{ route('crop-recommendations.index') }}">Crop AI</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-success fw-semibold {{ request()->routeIs('alerts.*') ? 'active' : '' }}" href="{{ route('alerts.index') }}">Alerts</a>
-                    </li>
-                </ul>
-
                 <div class="d-flex align-items-center gap-2">
                     <div class="dropdown">
                         <button class="notify-btn dropdown-toggle-no-caret" data-bs-toggle="dropdown" type="button" aria-label="Notifications">
