@@ -86,6 +86,40 @@
     @endif
 
     <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="glass-card p-3 p-lg-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0 fw-semibold"><i class="fa-solid fa-calendar-week text-success me-2"></i>7-Day Weather Forecast</h5>
+                    <span class="badge text-bg-light">{{ config('services.weather.city', 'Jaipur') }}</span>
+                </div>
+
+                @if(!empty($forecastDays))
+                    <div class="row g-3">
+                        @foreach($forecastDays as $day)
+                            <div class="col-6 col-md-4 col-xl">
+                                <div class="glass-card p-3 h-100 text-center">
+                                    <small class="text-muted d-block">{{ $day['label'] }}</small>
+                                    <strong class="d-block">{{ $day['full_date'] }}</strong>
+                                    <i class="fa-solid {{ $day['icon'] }} fa-lg my-2 text-success"></i>
+                                    <div class="small text-muted mb-1">{{ $day['condition'] }}</div>
+                                    <div class="fw-bold">{{ $day['temp_max'] }}° / {{ $day['temp_min'] }}°</div>
+                                    <div class="small mt-2"><i class="fa-solid fa-cloud-rain text-primary"></i> {{ $day['rain_probability'] }}%</div>
+                                    <div class="small"><i class="fa-solid fa-wind text-info"></i> {{ $day['wind_speed'] }} km/h</div>
+                                    <div class="small"><i class="fa-solid fa-sun text-warning"></i> UV {{ $day['uv_index'] }}</div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="alert alert-warning mb-0">
+                        Forecast unavailable: {{ $forecastError ?? 'Unable to load forecast data.' }}
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
         <div class="col-md-6 col-xl-3">
             <div class="glass-card p-3 h-100">
                 <div class="d-flex justify-content-between align-items-start">

@@ -17,7 +17,10 @@ class DashboardController extends Controller
         $weatherResult = $weatherService->getCurrentWeather();
         $weatherData = $weatherResult['data'];
         $weatherError = $weatherResult['error'];
-        $weatherRecommendations = [];
+        $forecastResult = $weatherService->getSevenDayForecast();
+        $forecastDays = $forecastResult['days'];
+        $forecastError = $forecastResult['error'];
+        $weatherRecommendations = $weatherService->getIrrigationSuggestions($forecastDays);
 
         if ($weatherData) {
             if (($weatherData['temperature'] ?? 0) > 40) {
@@ -28,6 +31,8 @@ class DashboardController extends Controller
                 $weatherRecommendations[] = 'Rain detected. Irrigation OFF is recommended.';
             }
         }
+
+        $weatherRecommendations = array_values(array_unique($weatherRecommendations));
 
         // Keep charts simple: show the latest 7 records.
         $chartRecords = SensorData::latest('id')->take(7)->get()->reverse()->values();
@@ -43,6 +48,8 @@ class DashboardController extends Controller
             'weatherData' => $weatherData,
             'weatherError' => $weatherError,
             'weatherRecommendations' => $weatherRecommendations,
+            'forecastDays' => $forecastDays,
+            'forecastError' => $forecastError,
         ]);
     }
 }

@@ -3,16 +3,15 @@
 use App\Http\Controllers\AlertController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CookieConsentController;
+use App\Http\Controllers\CropRecommendationController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PumpStatusController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SensorDataController;
 use Illuminate\Support\Facades\Route;
 
-// Public landing page.
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Cookie consent (public).
 Route::post('/cookie-consent', [CookieConsentController::class, 'store'])->name('cookie-consent.store');
@@ -23,6 +22,7 @@ Route::post('/contact', [ContactController::class, 'store'])->name('contact.stor
 // Authenticated dashboard and system features.
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/crop-recommendations', [CropRecommendationController::class, 'index'])->name('crop-recommendations.index');
     Route::resource('/sensor-data', SensorDataController::class)
         ->except('show')
         // Important: keep route parameter name consistent with controller method argument ($sensorData)

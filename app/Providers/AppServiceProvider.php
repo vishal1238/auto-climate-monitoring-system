@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\View\Composers\NotificationComposer;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,7 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Use Bootstrap styles for pagination links.
         Paginator::useBootstrapFive();
+
+        View::composer('layouts.main', NotificationComposer::class);
     }
 }

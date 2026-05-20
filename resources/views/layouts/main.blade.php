@@ -169,6 +169,44 @@
             border-radius: 50%;
             border: 1px solid #dcefe1;
             background: #ffffff;
+            position: relative;
+        }
+
+        .notify-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: #dc3545;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .notification-menu {
+            width: min(360px, 92vw);
+            max-height: 420px;
+            overflow-y: auto;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 18px 40px rgba(16, 65, 37, 0.18);
+        }
+
+        .notification-item {
+            border-radius: 12px;
+            padding: .75rem;
+            background: #f8fcf9;
+            border: 1px solid #e3f2e8;
+        }
+
+        .dropdown-toggle-no-caret::after {
+            display: none;
         }
 
         .mobile-toggler {
@@ -224,6 +262,9 @@
             <a class="sidebar-link {{ request()->routeIs('sensor-data.*') ? 'active' : '' }}" href="{{ route('sensor-data.index') }}">
                 <i class="fa-solid fa-database"></i> Sensor Data
             </a>
+            <a class="sidebar-link {{ request()->routeIs('crop-recommendations.*') ? 'active' : '' }}" href="{{ route('crop-recommendations.index') }}">
+                <i class="fa-solid fa-wheat-awn"></i> Crop AI
+            </a>
             <a class="sidebar-link {{ request()->routeIs('alerts.*') ? 'active' : '' }}" href="{{ route('alerts.index') }}">
                 <i class="fa-solid fa-triangle-exclamation"></i> Alerts
             </a>
@@ -256,10 +297,48 @@
                     </div>
                 </div>
 
+                <ul class="nav d-none d-md-flex gap-1 mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-success fw-semibold {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-success fw-semibold {{ request()->routeIs('crop-recommendations.*') ? 'active' : '' }}" href="{{ route('crop-recommendations.index') }}">Crop AI</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-success fw-semibold {{ request()->routeIs('alerts.*') ? 'active' : '' }}" href="{{ route('alerts.index') }}">Alerts</a>
+                    </li>
+                </ul>
+
                 <div class="d-flex align-items-center gap-2">
-                    <button class="notify-btn">
-                        <i class="fa-regular fa-bell text-success"></i>
-                    </button>
+                    <div class="dropdown">
+                        <button class="notify-btn dropdown-toggle-no-caret" data-bs-toggle="dropdown" type="button" aria-label="Notifications">
+                            <i class="fa-regular fa-bell text-success"></i>
+                            @if(($navbarNotificationCount ?? 0) > 0)
+                                <span class="notify-badge">{{ $navbarNotificationCount }}</span>
+                            @endif
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notification-menu p-3">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0 fw-bold">Notifications</h6>
+                                <span class="badge text-bg-success">{{ $navbarNotificationCount ?? 0 }} new</span>
+                            </div>
+                            <div class="d-grid gap-2">
+                                @foreach(($navbarNotifications ?? collect()) as $notification)
+                                    <div class="notification-item">
+                                        <div class="d-flex gap-2">
+                                            <span class="text-{{ $notification['tone'] === 'warning' ? 'warning' : ($notification['tone'] === 'info' ? 'primary' : 'success') }}">
+                                                <i class="fa-solid {{ $notification['icon'] }}"></i>
+                                            </span>
+                                            <small class="mb-0">{{ $notification['message'] }}</small>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                            <div class="mt-3 text-center">
+                                <a href="{{ route('alerts.index') }}" class="small text-success text-decoration-none fw-semibold">View all alerts</a>
+                            </div>
+                        </div>
+                    </div>
                     <div class="dropdown">
                         <button class="btn border-0 d-flex align-items-center gap-2" data-bs-toggle="dropdown" type="button">
                             <span class="avatar-dot">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
