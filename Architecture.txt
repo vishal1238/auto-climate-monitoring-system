@@ -1,0 +1,68 @@
+Physical Sensors
+
+“We can connect sensors like:
+
+Temperature sensor
+Humidity sensor
+Soil moisture sensor
+Rain sensor
+
+to a microcontroller such as:
+
+Arduino
+Espressif Systems ESP32 / ESP8266
+Raspberry Pi Foundation Raspberry Pi”
+
+
+
+
+Complete Real-World Architecture
+Sensors
+   ↓
+ESP32 / Arduino
+   ↓ Wi-Fi
+Laravel API Server
+   ↓
+Database
+   ↓
+Dashboard
+   ↓
+Pump Control Command
+   ↓
+ESP32 Relay Module
+   ↓
+Water Pump
+
+
+
+
+
+Pump Automation
+
+“The water pump can be connected to a relay module.”
+
+Flow:
+
+Website → Command → ESP32 → Relay → Pump ON/OFF
+
+
+
+
+
+
+
+
+
+How Data Reaches the Website
+
+“The sensors continuously collect environmental data.
+
+The microcontroller reads the sensor values and sends them to our Laravel website using:
+
+Wi-Fi
+Internet
+HTTP API requests”
+
+Example flow:
+
+Sensor → ESP32 → Internet → Laravel API → Database → Dashboard
